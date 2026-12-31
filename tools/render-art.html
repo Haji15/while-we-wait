@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rendering</title>
+<!-- Draws the chess pieces and menu pictures in 3D. Run npm start, open /tools/render-art.html, and save each picture into art/ as WebP. Not part of the site. -->
+<body style="margin:0;background:transparent"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const R = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping;
+const env = new T.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const looks = { white: { color: '#ffdfa0', roughness: .32, clearcoat: .7 }, black: { color: '#2b1b17', roughness: .28, clearcoat: .9 } };
+const mat = s => new T.MeshPhysicalMaterial({ ...looks[s], clearcoatRoughness: .2, envMapIntensity: s === 'white' ? .75 : 1.5 });
+const base = q => { q.moveTo(0, 0); q.lineTo(.46, 0); q.quadraticCurveTo(.51, .05, .48, .11); q.lineTo(.43, .15); q.lineTo(.36, .18); q.quadraticCurveTo(.41, .22, .34, .27); };
+const collar = (q, r, y) => { q.lineTo(r, y); q.quadraticCurveTo(r + .13, y + .02, r + .11, y + .06); q.lineTo(r, y + .1); };
+const profiles = {
+  pawn: q => { base(q); q.bezierCurveTo(.2, .36, .15, .5, .14, .6); collar(q, .14, .6); q.absarc(0, .9, .235, -.95, Math.PI / 2, false); },
+  rook: q => { base(q); q.bezierCurveTo(.25, .4, .23, .6, .23, .76); q.quadraticCurveTo(.37, .8, .35, .86); q.lineTo(.35, 1.02); q.lineTo(.23, 1.02); q.lineTo(.23, .95); q.lineTo(0, .95); },
+  bishop: q => { base(q); q.bezierCurveTo(.2, .4, .14, .6, .13, .82); collar(q, .13, .82); q.bezierCurveTo(.34, 1.02, .24, 1.26, .04, 1.4); q.lineTo(0, 1.4); },
+  queen: q => { base(q); q.bezierCurveTo(.2, .4, .15, .7, .14, 1); collar(q, .14, 1); q.bezierCurveTo(.17, 1.2, .24, 1.3, .31, 1.4); q.lineTo(.24, 1.39); q.quadraticCurveTo(.14, 1.47, 0, 1.48); },
+  king: q => { base(q); q.bezierCurveTo(.21, .4, .16, .7, .15, 1.04); collar(q, .15, 1.04); q.bezierCurveTo(.17, 1.22, .25, 1.34, .28, 1.44); q.quadraticCurveTo(.2, 1.55, 0, 1.56); },
+  knight: q => { base(q); q.lineTo(.36, .3); q.lineTo(0, .3); },
+};
+function piece(kind, side) {
+  const g = new T.Group(), m = mat(side), add = (geo, x = 0, y = 0, z = 0, mm = m) => { const o = new T.Mesh(geo, mm); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+  const q = new T.Path(); profiles[kind](q); add(new T.LatheGeometry(q.getPoints(24).map(v => new T.Vector2(Math.max(v.x, 0), v.y)), 72));
+  const dark = new T.MeshStandardMaterial({ color: side === 'white' ? '#7a5327' : '#d8a24a', roughness: .5 });
+  if (kind === 'rook') for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + .26, b = add(new RoundedBoxGeometry(.125, .15, .25, 3, .03), Math.cos(a) * .285, 1.05, Math.sin(a) * .285); b.rotation.y = -a; }
+  if (kind === 'bishop') { add(new T.SphereGeometry(.065, 24, 16), 0, 1.44); }
+  if (kind === 'queen') { for (let i = 0; i < 9; i++) { const a = i * Math.PI * 2 / 9; add(new T.SphereGeometry(.058, 16, 12), Math.cos(a) * .285, 1.43, Math.sin(a) * .285); } add(new T.SphereGeometry(.08, 24, 16), 0, 1.53); }
+  if (kind === 'king') { add(new RoundedBoxGeometry(.09, .34, .08, 3, .02), 0, 1.7); add(new RoundedBoxGeometry(.27, .09, .08, 3, .02), 0, 1.74); }
+  if (kind === 'knight') {
+    const s = new T.Shape(); s.moveTo(-.3, 0); s.bezierCurveTo(-.32, .2, -.1, .34, -.1, .58); s.bezierCurveTo(-.17, .57, -.23, .53, -.3, .47); s.bezierCurveTo(-.36, .41, -.46, .41, -.5, .47); s.bezierCurveTo(-.55, .54, -.53, .62, -.49, .68); s.bezierCurveTo(-.43, .78, -.36, .9, -.3, 1.0); s.bezierCurveTo(-.27, 1.06, -.24, 1.09, -.21, 1.11); s.lineTo(-.19, 1.27); s.bezierCurveTo(-.1, 1.22, -.04, 1.16, 0, 1.12); s.bezierCurveTo(.25, 1.0, .38, .7, .34, .38); s.bezierCurveTo(.32, .2, .3, .1, .3, 0);
+    add(new T.ExtrudeGeometry(s, { depth: .06, bevelEnabled: true, bevelSize: .075, bevelThickness: .2, bevelSegments: 16, curveSegments: 28 }), .04, .32, -.03);
+    add(new T.SphereGeometry(.035, 16, 12), -.2, 1.17, .2, dark);
+    for (let i = 0; i < 4; i++) { const n = add(new T.TorusGeometry(.2, .014, 8, 20, 1.1), .1 + i * .035, 1.12 - i * .17, .2, dark); n.rotation.z = -.25 - i * .12; }
+  }
+  return g;
+}
+const lights = (sc, soft) => { sc.environment = env; const k = new T.DirectionalLight('#fff1dc', 2.6); k.position.set(-3, 6, 4); k.castShadow = true; k.shadow.mapSize.set(2048, 2048); k.shadow.radius = 6; Object.assign(k.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); sc.add(k); const r = new T.DirectionalLight('#ffd9a8', 1.6); r.position.set(4, 3, -4); sc.add(r); };
+const out = (id, w, h) => { const i = new Image(); i.id = id; i.src = R.domElement.toDataURL(); i.style.cssText = 'display:block;width:' + w + 'px;height:' + h + 'px'; document.body.append(i); };
+R.setPixelRatio(2);
+for (const side of ['white', 'black']) for (const kind of Object.keys(profiles)) {
+  const sc = new T.Scene(); lights(sc); const g = piece(kind, side); if (kind === 'knight') g.rotation.y = -.35; sc.add(g);
+  const cam = new T.OrthographicCamera(-1, 1, 1, -1, .1, 20); cam.position.set(0, .82 + 5 * .42, 5); cam.lookAt(0, .82, 0);
+  R.setSize(96, 96); R.toneMappingExposure = side === 'white' ? 1.0 : 1.25; R.setClearColor(0, 0); R.render(sc, cam); out(side + '-' + kind, 96, 96);
+}
+// covers
+const canvasTex = (w, h, draw) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
+const cover = (id, bg, fill, at, look, fov = 32) => { const sc = new T.Scene(); sc.background = new T.Color(bg); sc.fog = new T.Fog(bg, 7, 15); lights(sc); fill(sc); const cam = new T.PerspectiveCamera(fov, 4 / 3, .1, 40); cam.position.set(...at); cam.lookAt(...look); R.setSize(480, 360); R.toneMappingExposure = 1; R.render(sc, cam); out(id, 480, 360); };
+const floor = (sc, m) => { const f = new T.Mesh(new T.PlaneGeometry(40, 40), m); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; sc.add(f); };
+const felt = color => new T.MeshStandardMaterial({ color, roughness: 1, envMapIntensity: .35 });
+cover('cover-chess', '#2a160c', sc => {
+  const wood = canvasTex(1024, 1024, (x, w) => { for (let r = 0; r < 8; r++) for (let q = 0; q < 8; q++) { x.fillStyle = (r + q) % 2 ? '#8a5230' : '#e2bd86'; x.fillRect(q * 128, r * 128, 128, 128); x.globalAlpha = .1; for (let i = 0; i < 26; i++) { x.fillStyle = i % 2 ? '#3b1d0c' : '#fff'; x.fillRect(q * 128, r * 128 + Math.random() * 128, 128, 1 + Math.random() * 2); } x.globalAlpha = 1; } });
+  const b = new T.Mesh(new T.PlaneGeometry(9.6, 9.6), new T.MeshPhysicalMaterial({ map: wood, roughness: .38, clearcoat: .5 })); b.rotation.x = -Math.PI / 2; b.receiveShadow = true; sc.add(b);
+  for (const [k, s, x, z, ry] of [['knight', 'white', -.6, 1.8, .15], ['king', 'black', 1.8, .6, 0], ['queen', 'black', .6, -.6, 0], ['bishop', 'white', -1.8, .6, .4], ['rook', 'black', 3, -1.8, 0], ['pawn', 'white', .6, 3, 0], ['pawn', 'black', -.6, -1.8, 0], ['pawn', 'white', -3, 1.8, 0], ['pawn', 'black', 3, .6, 0]]) { const g = piece(k, s); g.position.set(x, 0, z); g.rotation.y = ry; sc.add(g); }
+}, [-1.6, 2.5, 6.6], [.35, .75, .4]);
+const pips = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 3, 6, 2, 5, 8] };
+const dieMat = n => new T.MeshPhysicalMaterial({ roughness: .22, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .8, map: canvasTex(256, 256, x => { x.fillStyle = '#f7ecd6'; x.fillRect(0, 0, 256, 256); for (const i of pips[n]) { x.beginPath(); x.arc(62 + (i % 3) * 66, 62 + Math.floor(i / 3) * 66, 24, 0, 7); x.fillStyle = n === 1 ? '#a8172b' : '#24161a'; x.fill(); } }) });
+cover('cover-dice', '#3d0712', sc => { floor(sc, felt('#7a1226')); const ms = [3, 4, 5, 2, 6, 1].map(dieMat), geo = new RoundedBoxGeometry(1, 1, 1, 6, .13);
+  for (const [x, z, ry, up] of [[-1.35, .3, .4, 0], [.1, 1.05, -.35, 1], [1.45, .1, .7, 2], [-.15, -.75, .15, 0], [2.5, 1.35, -.2, 1]]) { const d = new T.Mesh(geo, ms); d.castShadow = d.receiveShadow = true; d.position.set(x, .5, z); d.rotation.set(up * Math.PI / 2, 0, 0); d.rotateOnWorldAxis(new T.Vector3(0, 1, 0), ry); sc.add(d); }
+}, [-.6, 3.5, 5.6], [.35, .35, .2], 34);
+const cardTex = (r, s, red) => canvasTex(500, 700, x => { x.fillStyle = '#fdf8ec'; x.beginPath(); x.roundRect(0, 0, 500, 700, 42); x.fill(); x.lineWidth = 7; x.strokeStyle = '#a99c84'; x.stroke(); x.fillStyle = red ? '#b51629' : '#1b1a22'; x.textAlign = 'center'; x.font = '700 130px Georgia'; x.fillText(r, 82, 130); x.font = '110px "Segoe UI Symbol"'; x.fillText(s + '\uFE0E', 82, 240); x.font = '330px "Segoe UI Symbol"'; x.fillText(s + '\uFE0E', 285, 500); });
+cover('cover-cards', '#06291f', sc => { floor(sc, felt('#0f5a42')); [['10', '♠', 0], ['J', '♥', 1], ['Q', '♠', 0], ['K', '♥', 1], ['A', '♠', 0]].forEach(([r, s, red], i) => { const m = new T.Mesh(new T.PlaneGeometry(2, 2.8), new T.MeshStandardMaterial({ map: cardTex(r, s, red), transparent: true, alphaTest: .5, roughness: .55, envMapIntensity: .6 })); m.castShadow = m.receiveShadow = true; const a = (2 - i) * .27; m.geometry.translate(0, 2.6, 0); m.rotation.set(-Math.PI / 2, 0, a); m.position.set(0, .04 + i * .035, 2.9); sc.add(m); }); }, [0, 5.6, 4.6], [0, .1, .25], 34);
+document.title = 'done';
+</script>

@@ -1,0 +1,28 @@
+const list = text => text.trim().split(/\s*,\s*/);
+
+export const DECKS = {
+  Animals: list(`Elephant, Penguin, Kangaroo, Octopus, Giraffe, Squirrel, Shark, Butterfly, Crocodile, Owl, Hedgehog, Dolphin,
+    Gorilla, Flamingo, Snail, Camel, Rattlesnake, Peacock, Lobster, Sloth, Skunk, Bat, Polar bear, Jellyfish, Rooster, Zebra,
+    Chameleon, Beaver, Ostrich, Moose, Woodpecker, Hamster, Bumblebee, Walrus, Porcupine, Raccoon, Seahorse, Turkey, Cheetah, Frog`),
+  Food: list(`Pizza, Spaghetti, Pancakes, Popcorn, Taco, Watermelon, Ice cream, Sushi, Hamburger, Pretzel, Pineapple, Doughnut,
+    Mashed potatoes, Birthday cake, Corn on the cob, Hot dog, Grilled cheese, Avocado, Waffles, Meatballs, Cotton candy, Pickle,
+    Fried egg, Lasagna, Coconut, Cereal, Onion rings, Milkshake, Garlic bread, Marshmallow, Chicken wings, Burrito, Peanut butter,
+    Apple pie, Nachos, Lollipop, Broccoli, Cheesecake, Ramen, Lemonade`),
+  'Act it out': list(`Brushing teeth, Riding a horse, Walking a dog, Changing a diaper, Swimming, Fishing, Bowling, Taking a selfie,
+    Mowing the lawn, Playing the drums, Ice skating, Milking a cow, Rowing a boat, Juggling, Sneezing, Painting a wall, Washing dishes,
+    Sleepwalking, Tightrope walking, Lifting weights, Blowing up a balloon, Driving a bus, Shoveling snow, Playing tennis, Baking,
+    Surfing, Tying shoes, Climbing a ladder, Golfing, Threading a needle, Ironing, Hula hooping, Chopping wood, Vacuuming, Yoga,
+    Eating spaghetti, Putting up a tent, Popping bubble wrap, Conducting an orchestra, Opening a jar`),
+  'Jobs and people': list(`Firefighter, Dentist, Pirate, Astronaut, Magician, Librarian, Chef, Mail carrier, Ballerina, Farmer, Judge,
+    Lifeguard, Plumber, King, Referee, Clown, Detective, Hairdresser, Pilot, Zookeeper, Cowboy, Photographer, Waiter, Ninja,
+    Kindergarten teacher, Truck driver, Wizard, Surgeon, Beekeeper, Mechanic, Mermaid, Weather forecaster, Barista, Superhero,
+    Electrician, Tour guide, Knight, Opera singer, Babysitter, Crossing guard`),
+  'Around the house': list(`Toaster, Umbrella, Toilet paper, Alarm clock, Remote control, Bathtub, Scissors, Pillow, Doorbell,
+    Vacuum cleaner, Ceiling fan, Mirror, Stapler, Laundry basket, Can opener, Light bulb, Toothbrush, Couch, Fire extinguisher,
+    Hair dryer, Trash can, Staircase, Blender, Picture frame, Shower curtain, Flashlight, Refrigerator, Coat hanger, Broom,
+    Garage door, Candle, Rocking chair, Keyboard, Oven mitt, Bunk bed, Measuring tape, Bookshelf, Tissue box, Fly swatter, Welcome mat`),
+  'Places to go': list(`Beach, Airport, Library, Movie theater, Haunted house, Grocery store, Zoo, Hospital, Amusement park, Desert,
+    Museum, Gas station, Farm, Castle, Subway, Campground, Bakery, Volcano, Bowling alley, Lighthouse, Car wash, Stadium, Aquarium,
+    Jungle, Hotel, Ski slope, Barber shop, Playground, Cruise ship, Post office, Waterfall, Gym, Pumpkin patch, Drive-through,
+    Dentist’s office, Outer space, School bus, Coffee shop, Laundromat, North Pole`),
+};

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Premium look preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/games.css">
+<link rel="stylesheet" href="css/look.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+// The same games and menu as the site, without its web addresses and offline copy, which a preview can't use.
+import * as store from './js/store.js';
+import { el, ask, pauseTaps, soundSwitch } from './js/ui.js';
+import { menu } from './js/menu.js';
+import { howTo } from './js/howto.js';
+
+const app = document.getElementById('app');
+const saveId = id => `premium-${id}`; // kept apart from games saved with the current look
+let cleanup;
+
+function leave() {
+  cleanup?.();
+  cleanup = undefined;
+  scrollTo(0, 0);
+}
+
+function home() {
+  leave();
+  delete document.documentElement.dataset.game;
+  app.replaceChildren(menu(id => store.load(saveId(id)), game => ({ href: '#', onclick: event => { event.preventDefault(); show(game); } })));
+}
+
+function show(game) {
+  leave();
+  document.documentElement.dataset.game = game.id;
+  const id = saveId(game.id), stage = el('main', { class: 'stage' });
+  const restart = () => { store.clear(id); show(game); };
+  app.replaceChildren(el('header', { class: 'top' },
+    el('button', { onclick: home }, '‹ Games'), el('div', { class: 'name' }, el('h1', {}, game.name), el('div', { class: 'tools' }, howTo(game), soundSwitch(true))),
+    el('button', { onclick: async () => { if (!store.load(id) || await ask('Start a new game?', 'Your current game will be lost.', 'New game', 'Keep playing')) restart(); } }, 'New game')), stage);
+  cleanup = game.mount(stage, {
+    saved: store.load(id), restart,
+    save: state => store.save(id, state),
+    keep: (state, over) => {
+      if (!over) return store.save(id, state);
+      store.clear(id);
+      pauseTaps(stage, 600);
+    },
+  });
+}
+
+home();
+</script>
+</body>
+</html>

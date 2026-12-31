@@ -22,6 +22,7 @@ import { mount as liarsdice } from '../games/liarsdice/view.js';
 import { mount as crazyeights } from '../games/crazyeights/view.js';
 import { mount as rummy } from '../games/rummy/view.js';
 import { mount as forehead } from '../games/forehead/view.js';
+import { mount as oddoneout } from '../games/oddoneout/view.js';
 
 // crowd says how many can play, shown when three or more are.
 const SOLO = [
@@ -50,13 +51,14 @@ const TABLE = [
   { id: 'fivedice', name: 'Five Dice', crowd: 'Up to 6', mount: fivedice },
 ];
 const FOREHEAD = { id: 'forehead', name: 'Forehead', crowd: 'Any number', mount: forehead };
-export const GAMES = [...SOLO, CODE, ...PAIR, ...TABLE, FOREHEAD];
+const ODD = { id: 'oddoneout', name: 'Odd One Out', crowd: '3 to 10', mount: oddoneout }; // needs three
+export const GAMES = [...SOLO, CODE, ...PAIR, ...TABLE, FOREHEAD, ODD];
 
 // What to lay out for one player, two, and three or more.
 const SEATS = [
   { seat: '1', label: 'Just me', groups: { 'On your own': [...SOLO, CODE], 'Against the computer': [...PAIR, ...TABLE] } },
   { seat: '2', label: '2 players', groups: { 'For two': [...PAIR, CODE], 'Table games': [...TABLE, FOREHEAD] } },
-  { seat: '3+', label: '3 or more', groups: { 'For the whole table': [...TABLE, FOREHEAD] } },
+  { seat: '3+', label: '3 or more', groups: { 'For the whole table': [...TABLE, FOREHEAD, ODD] } },
 ];
 
 // load(id) finds a saved game. link(game) gives the attributes that open it.

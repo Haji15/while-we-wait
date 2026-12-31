@@ -311,6 +311,14 @@
 .results { margin: 0; padding: 0; list-style: none; columns: 2; text-align: left; }
 .results .got { font-weight: 650; }
 
+/* Odd One Out */
+.wordcard { min-height: 150px; padding: 16px; border-radius: 14px; display: grid; place-content: center; gap: 6px; }
+.wordcard small { font-size: 1rem; }
+.suspects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.suspects .btn { padding: 0 8px; }
+.standings { margin: 0; padding: 0; list-style: none; }
+.standings li { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+
 @media (prefers-reduced-motion: no-preference) {
   .four .fall { animation: fall calc(.09s * var(--rows) + .1s) cubic-bezier(.5, 0, .9, .6); }
   @keyframes fall { from { transform: translateY(calc(var(--rows) * -108%)); } }

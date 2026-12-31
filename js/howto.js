@@ -344,6 +344,21 @@ export const RULES = {
     Scoring: 'You get one point for each word you guess. When time runs out, you see the full list. Then pass the phone to the next player.',
     'Good to know': 'Two can play, and it gets better with more. The phone doesn’t keep score between players, so remember your number.',
   },
+  oddoneout: {
+    Goal: 'Everyone has the same secret word except one player. Find the odd one out, or, if it’s you, don’t get found.',
+    'How to play': [
+      'Pass the phone around. Each player taps their name, looks in secret, hides it and hands it on.',
+      'Everyone sees what kind of word it is, such as an animal. Only the odd one out doesn’t see the word.',
+      'Put the phone down. Take turns saying one word about the secret word. With five players or fewer, go around twice.',
+      'A clue that’s too easy tells the odd one out the word. A clue that’s too strange makes you look guilty.',
+    ],
+    'The vote': [
+      'Talk it over, count to three, and all point at who you think it is.',
+      'If it’s a tie, talk some more and point again. If you can’t agree, the odd one out gets away.',
+      'If you catch the odd one out, they get one guess at the word. If they’re right, they win after all.',
+    ],
+    Scoring: 'If the odd one out wins, they get 2 points. If not, everyone else gets 1. The scores carry on when you play again, so stop whenever you like.',
+  },
 };
 
 // The button under a game's name that opens its rules.

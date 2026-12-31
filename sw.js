@@ -1,6 +1,6 @@
 // Serves every file from the device, so the games open with no signal.
 // VERSION is a stamp of the files below. After any change, `npm test` prints the new one.
-const VERSION = '2e38609cc607';
+const VERSION = '2219db5c8bb9';
 const PREFIX = 'while-we-wait:';
 const FILES = [
   './',
@@ -25,6 +25,7 @@ const FILES = [
   'art/menu-mancala.webp',
   'art/menu-minesweeper.webp',
   'art/menu-numberslide.webp',
+  'art/menu-oddoneout.webp',
   'art/menu-reversi.webp',
   'art/menu-rummy.webp',
   'art/menu-seabattle.webp',
@@ -81,6 +82,9 @@ const FILES = [
   'games/minesweeper/view.js',
   'games/numberslide/rules.js',
   'games/numberslide/view.js',
+  'games/oddoneout/rules.js',
+  'games/oddoneout/view.js',
+  'games/oddoneout/words.js',
   'games/reversi/bot.js',
   'games/reversi/rules.js',
   'games/reversi/view.js',

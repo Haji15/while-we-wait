@@ -6,9 +6,9 @@ Board and card games for short waits, on a phone or a computer. They save after 
 
 **Two players:** Checkers, Chess, Four in a Row, Reversi, Mancala, Dots and Boxes, Sea Battle
 
-**Round the table:** Harbor Row (up to 4), Five Dice (up to 6), Liar's Dice (up to 6), Crazy Eights (up to 4), Rummy (up to 4), Forehead (2 or more)
+**Round the table:** Harbor Row (up to 4), Five Dice (up to 6), Liar's Dice (up to 6), Crazy Eights (up to 4), Rummy (up to 4), Forehead (2 or more), Odd One Out (3 to 10)
 
-Every game for two or more can also be played against the computer, on three levels, except Forehead. Chess, Checkers and Reversi have a fourth, Expert. The computer runs on the device, so it works offline, and it only uses what a player in its seat could see.
+Every game for two or more can also be played against the computer, on three levels, except Forehead and Odd One Out. Chess, Checkers and Reversi have a fourth, Expert. The computer runs on the device, so it works offline, and it only uses what a player in its seat could see.
 
 Saved games stay in the browser on that device.
 

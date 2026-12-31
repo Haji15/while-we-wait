@@ -50,12 +50,12 @@ export function redraw(root, ...nodes) {
 export const LEVELS = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
 
 // Asks how many are playing, their names, and which of them are computers. start gets the names and a level or null for each.
-export function seats(min, max, start) {
+export function seats(min, max, start, { bots = true, note } = {}) {
   const counts = Array.from({ length: max - min + 1 }, (_, i) => min + i);
   const inputs = Array.from({ length: max }, (_, i) => el('input', {
     class: 'field', maxlength: 12, placeholder: `Player ${i + 1}`, 'aria-label': `Name of player ${i + 1}`, autocomplete: 'off',
   }));
-  const kinds = inputs.map((input, i) => i > 0 && el('select', { class: 'field', 'aria-label': `Who plays seat ${i + 1}`, onchange: relabel },
+  const kinds = inputs.map((input, i) => bots && i > 0 && el('select', { class: 'field', 'aria-label': `Who plays seat ${i + 1}`, onchange: relabel },
     el('option', { value: '' }, 'Person'), el('optgroup', { label: 'Computer' }, Object.entries(LEVELS).map(([level, name]) => el('option', { value: level }, name)))));
   const rows = inputs.map((input, i) => el('div', { class: 'seat' }, input, kinds[i]));
   const level = i => kinds[i]?.value || null;
@@ -82,7 +82,7 @@ export function seats(min, max, start) {
       event.preventDefault();
       start(inputs.slice(0, seated).map(input => input.value.trim() || input.placeholder), inputs.slice(0, seated).map((_, i) => level(i)));
     },
-  }, el('h2', {}, 'Who’s playing?'), el('div', { class: 'row' }, choices), rows, el('button', { class: 'btn primary' }, 'Start'));
+  }, el('h2', {}, 'Who’s playing?'), note && el('p', { class: 'muted' }, note), el('div', { class: 'row' }, choices), rows, el('button', { class: 'btn primary' }, 'Start'));
 }
 
 // The screen between two players who must not see each other's things.

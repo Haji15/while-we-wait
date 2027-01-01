@@ -2,6 +2,7 @@ import * as store from './store.js';
 import { el, ask, pauseTaps, soundSwitch } from './ui.js';
 import { GAMES, menu } from './menu.js';
 import { howTo } from './howto.js';
+import { count } from './count.js';
 
 const app = document.getElementById('app');
 let cleanup;
@@ -10,7 +11,7 @@ function showMenu() {
   document.title = 'While We Wait';
   delete document.documentElement.dataset.game;
   const screen = menu(store.load, g => ({ href: `#/${g.id}` }));
-  screen.append(el('footer', { class: 'muted' }, 'Games save on this device. Add this page to your home screen to keep them safe.'));
+  screen.append(el('footer', { class: 'muted' }, 'Games save on this device. Add this page to your home screen to keep them safe. Visits are counted anonymously.'));
   app.replaceChildren(screen);
 }
 
@@ -57,18 +58,28 @@ function showGame(game) {
   }
 }
 
+const opened = () => GAMES.find(g => location.hash === `#/${g.id}`);
+
 function route() {
   cleanup?.();
   cleanup = undefined;
   document.querySelectorAll('dialog').forEach(d => d.close());
-  const game = GAMES.find(g => location.hash === `#/${g.id}`);
+  const game = opened();
   if (game) showGame(game);
   else showMenu();
   scrollTo(0, 0);
 }
 
-addEventListener('hashchange', route);
+// Kept out of route(), which also runs for a new deal of the same game.
+function countGame() {
+  const game = opened();
+  if (game) count(game);
+}
+
+addEventListener('hashchange', () => { route(); countGame(); });
 route();
+count();
+countGame();
 
 navigator.storage?.persist?.();
 navigator.serviceWorker?.register('sw.js').catch(console.error);

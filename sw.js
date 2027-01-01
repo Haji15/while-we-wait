@@ -1,6 +1,6 @@
 // Serves every file from the device, so the games open with no signal.
 // VERSION is a stamp of the files below. After any change, `npm test` prints the new one.
-const VERSION = 'efbbb4b672d6';
+const VERSION = '7f8c6675c0bc';
 const PREFIX = 'while-we-wait:';
 const FILES = [
   './',
@@ -106,6 +106,7 @@ const FILES = [
   'js/cards.js',
   'js/cardview.js',
   'js/computer.js',
+  'js/count.js',
   'js/dice.js',
   'js/howto.js',
   'js/menu.js',

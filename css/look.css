@@ -325,6 +325,9 @@ dialog .btn.primary { background: var(--brass); }
 .wordcard { background: var(--paper); color: var(--on-paper); box-shadow: 0 10px 24px rgb(0 0 0 / .45); }
 .wordcard small { color: #6d5445; }
 .wordcard b { font: 400 2.3rem/1.1 var(--display); }
+.said .now { background: rgb(227 180 92 / .16); }
+.said .now .name { color: var(--accent); }
+.said .word { font: 400 1.15rem var(--display); }
 .standings b { color: var(--accent); font: 400 1.3rem var(--display); }
 
 @media (prefers-reduced-motion: no-preference) {

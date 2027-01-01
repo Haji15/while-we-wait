@@ -350,6 +350,7 @@ export const RULES = {
       'Pass the phone around. Each player taps their name, looks in secret, hides it and hands it on.',
       'Everyone sees what kind of word it is, such as an animal. Only the odd one out doesn’t see the word.',
       'Put the phone down. Take turns saying one word about the secret word. With five players or fewer, go around twice.',
+      'To keep track, one player can write each word on the pad. It shows who said what, and you’ll see it again when you vote.',
       'A clue that’s too easy tells the odd one out the word. A clue that’s too strange makes you look guilty.',
     ],
     'The vote': [

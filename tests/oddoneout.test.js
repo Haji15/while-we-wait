@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PACKS } from '../games/oddoneout/words.js';
-import { newGame, nextRound, look, cover, pass, vote, accuse, showWord, judge } from '../games/oddoneout/rules.js';
+import { newGame, nextRound, look, cover, pass, heard, jot, erase, speaker, vote, accuse, showWord, judge } from '../games/oddoneout/rules.js';
 import { seeded } from './helpers.js';
 
 const names = ['Ana', 'Ben', 'Cy', 'Dee'];
@@ -36,6 +36,31 @@ test('odd one out: anyone can be odd, and anyone can go first, the odd one inclu
   const games = Array.from({ length: 300 }, (_, i) => newGame(names, seeded(i)));
   for (const pick of ['odd', 'first']) assert.deepEqual([...new Set(games.map(s => s[pick]))].sort(), [0, 1, 2, 3]);
   assert.ok(games.some(s => s.odd === s.first));
+});
+
+test('odd one out: the pad keeps who said what, and follows the turn around the table', () => {
+  let s = newGame(names, seeded(5));
+  assert.equal(jot(s, 0, 'tusk'), null); // nobody gives clues until everyone has looked
+  for (const _ of names) s = pass(look(s));
+  assert.equal(speaker(s), s.first);
+  s = jot(s, 3, '  tusk ');
+  assert.deepEqual(heard(s), [{ by: 3, word: 'tusk' }]);
+  assert.equal(speaker(s), 0);
+  assert.equal(jot(s, 0, '  '), null);
+  s = jot(s, 0, 'gray');
+  assert.deepEqual(heard(erase(s, 0)), [{ by: 0, word: 'gray' }]);
+  assert.equal(erase(s, 2), null);
+  const voted = vote(s);
+  assert.equal(heard(voted).length, 2);
+  assert.deepEqual(heard(nextRound(accuse(voted, null))), []);
+});
+
+test('odd one out: a game saved before the pad existed still opens', () => {
+  let s = newGame(names, seeded(6));
+  for (const _ of names) s = pass(look(s));
+  delete s.said;
+  assert.equal(speaker(s), s.first);
+  assert.deepEqual(heard(jot(s, 1, 'big')), [{ by: 1, word: 'big' }]);
 });
 
 test('odd one out: accusing the wrong player, or nobody, lets the odd one out win', () => {

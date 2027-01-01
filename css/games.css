@@ -315,7 +315,14 @@
 .wordcard { min-height: 150px; padding: 16px; border-radius: 14px; display: grid; place-content: center; gap: 6px; }
 .wordcard small { font-size: 1rem; }
 .suspects { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.suspects .btn { padding: 0 8px; }
+.suspects .btn { padding: 4px 8px; }
+.suspects small { display: block; font-weight: 400; overflow-wrap: anywhere; }
+.notepad { display: grid; gap: 8px; }
+.panel:has(.notepad) .wordcard { min-height: 0; } /* leaves room for the pad above the keyboard */
+.said { text-align: left; }
+.said > div { display: flex; flex-wrap: wrap; gap: 0 4px; align-items: center; border-bottom: 1px solid var(--line); }
+.said button { min-height: 44px; padding: 0 10px; border: 0; background: none; overflow-wrap: anywhere; }
+.said .name { min-width: 124px; text-align: left; font-weight: 650; }
 .standings { margin: 0; padding: 0; list-style: none; }
 .standings li { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 12px; border-bottom: 1px solid var(--line); }
 
